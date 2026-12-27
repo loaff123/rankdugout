@@ -1,6 +1,6 @@
 # RankDugout
 
-[简体中文](#简体中文)
+[Open the explorer](https://loaff123.github.io/rankdugout/) · [简体中文](#简体中文)
 
 Detroit could win all 27 remaining games on 30 August 1996 and still finish anywhere from second to fifth in a table ordered by wins. Even with every tie going its way, it could never take first. The other four teams had 27 games among themselves and room for only 26 more wins before one of them passed Detroit.
 
