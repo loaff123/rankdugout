@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RankDugout · Standings explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap line">
+  <div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 40 20 20 40 0 20Z" fill="#d0f67b"/><path d="M10 21h5v5h-5zm7-6h5v11h-5zm7-5h5v16h-5z" fill="#132f35"/></svg>RankDugout</div>
+  <div class="tools"><span data-zh="胜场排名 · 无平局" class="tag">Rank by wins · No draws</span><button id="lang" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><h1 data-zh="还能排第几？">Where can they finish?</h1>
+      <p data-zh="选择新增胜场，查看所有可能名次和对应赛果。">Pick a win total. Find every possible rank and the results that get there.</p>
+    </div>
+    <div class="tools">
+      <select id="preset" aria-label="League / 联赛"></select>
+      <button id="open" data-zh="导入 JSON">Import JSON</button><input type="file" accept=".json" hidden id="file">
+    </div>
+  </div>
+  <section class="panel controls">
+    <label><span data-zh="关注球队">Team</span><select id="team"></select></label>
+    <label><span data-zh="晋级名额">Cutoff</span><select id="places"></select></label>
+    <label><span data-zh="同胜场时">Tied on wins</span><select id="ties">
+      <option value="favor" data-zh="本队优先">Team goes first</option>
+      <option value="against" data-zh="本队排后">Team goes last</option>
+    </select></label>
+    <button id="edit" data-zh="编辑联赛">Edit league</button>
+  </section>
+  <p id="context"></p>
+  <div id="notice" role="alert" hidden></div>
+  <div id="analysis">
+    <div class="main">
+      <section class="score panel">
+        <div id="club"></div>
+        <div id="score" aria-live="polite"></div>
+        <div id="record"></div>
+        <div id="verdict"></div>
+        <div class="threshold"><span data-zh="可能晋级至少再赢">Wins needed for a chance</span><strong id="possible"></strong></div>
+        <div class="threshold"><span data-zh="确保晋级至少再赢">Wins needed to guarantee</span><strong id="guaranteed"></strong></div>
+      </section>
+      <section class="panel matrix">
+        <div class="line"><h2 data-zh="各胜场下的可能名次">Reachable ranks</h2><div class="legend"><span data-zh="可达">Reachable</span><span data-zh="仅估算可达">Estimate only</span></div></div>
+        <div class="scroller" id="gridbox" tabindex="0" role="region" aria-label="Ranks by wins / 按胜场查看名次">
+          <div id="grid"></div>
+        </div>
+        <div class="line slider"><label for="wins" data-zh="剩余比赛再赢">Additional wins</label><output for="wins" id="winvalue"></output></div>
+        <input type="range" id="wins" min="0" step="1">
+        <p data-zh="虚线表示晋级线。橙色空心点表示逐队单独估算时看似可达，但赛程不允许的名次。">The dashed line marks the cutoff. Hollow orange dots are ruled out when all fixtures are considered together.</p>
+      </section>
+    </div>
+    <section class="panel explain">
+      <div class="line"><h2 data-zh="为何不能再进一步？">What sets the limits?</h2>
+        <div class="tools sides"><button id="best" data-zh="最好名次">Best rank</button><button id="worst" data-zh="最差名次">Worst rank</button></div>
+      </div>
+      <div id="explanation"></div>
+      <div class="line" id="browse"><div class="tools"><button id="back" aria-label="Previous group / 上一组">←</button><span id="group"></span><button id="forward" aria-label="Next group / 下一组">→</button></div>
+        <span id="coverage"></span>
+      </div>
+      <details id="math"><summary data-zh="查看计算与假设">Show arithmetic and assumptions</summary><div id="steps"></div></details>
+    </section>
+    <section class="panel">
+      <div class="line"><h2 data-zh="重放一种赛果">Replay a finish</h2><div class="tools" id="ranks" role="group" aria-label="Final rank / 最终名次"></div></div>
+      <p data-zh="选择一个名次，核对每组比赛。下表是一种可行结果，没有预测胜率。">Choose a rank to inspect one feasible set of results. These examples are not forecasts.</p>
+      <div class="tables">
+        <div class="scroller" tabindex="0" role="region" aria-label="Standings / 排名">
+          <table><caption data-zh="最终排名示例">One final table</caption>
+            <thead><tr><th data-zh="球队">Team</th><th data-zh="当前">Now</th><th data-zh="剩余">Left</th><th data-zh="再赢">Add</th><th data-zh="最终">Final</th></tr></thead><tbody id="scores"></tbody>
+          </table>
+        </div>
+        <div class="scroller" tabindex="0" role="region" aria-label="Game results / 比赛结果">
+          <table><caption data-zh="剩余比赛的胜场分配">Remaining wins by matchup</caption>
+            <thead><tr><th data-zh="球队甲">Team A</th><th data-zh="甲胜">A wins</th><th data-zh="乙胜">B wins</th><th data-zh="球队乙">Team B</th></tr></thead><tbody id="results"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="line"><h2 data-zh="假设下一场已经结束">What if one game is decided?</h2><div class="tools"><button id="undo" data-zh="撤销一场">Undo</button><button id="reset" data-zh="重置联赛">Reset league</button></div></div>
+      <p id="simulation"></p>
+      <div class="tools" id="decide">
+        <select id="game" aria-label="Matchup / 对阵"></select>
+        <button id="aWins"></button><button id="bWins"></button>
+      </div>
+    </section>
+    <section class="panel save">
+      <h2 data-zh="保存与独立核查">Save and verify</h2>
+      <p data-zh="在浏览器内计算。下载当前情景后，可用独立 Python 程序核实指定胜场下的两个端点。">Computed in this browser. Download the scenario and use the independent Python checker to verify both endpoints at the selected win total.</p>
+      <div class="tools"><button id="league" data-zh="联赛 JSON">League JSON</button><button id="audit" class="primary" data-zh="证明 JSON">Proof JSON</button><button id="bounds" data-zh="名次 CSV">Ranks CSV</button><button id="resultsFile" data-zh="赛果 CSV">Results CSV</button><button id="paths" data-zh="全部路径 JSON">Paths JSON</button></div>
+      <code id="command"></code>
+    </section>
+  </div>
+  <footer class="line"><span data-zh="按总胜场排名，不处理胜率、外卡或正式同分细则。">Total wins only. No winning percentages, wild cards or official tiebreak rules.</span><a href="https://github.com/loaff123/rankdugout" data-zh="源码、资料与复核">Source, data and verification</a></footer>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+  <h2 id="editTitle" data-zh="编辑联赛">Edit league</h2>
+  <div class="tools"><button id="formView" data-zh="表格">Table</button><button id="rawView">JSON</button></div>
+  <div id="sheet">
+    <p data-zh="输入各队当前胜场和剩余对外比赛。队名以英文字母开头，限英文字母、数字、单个空格和短横线，最长 28 字符。">Enter current wins and games left against outside teams. Names start with a letter. Use up to 28 ASCII letters, digits, single spaces or hyphens.</p>
+    <div class="scroller"><table><thead><tr><th data-zh="队名">Team</th><th data-zh="已胜">Wins</th><th data-zh="对外">Outside</th><th data-zh="剩余">Left</th></tr></thead><tbody id="roster"></tbody></table></div>
+    <div class="tools"><button id="add" data-zh="增加球队">Add team</button><button id="drop" data-zh="移除末队及其赛程">Remove last team and its games</button></div>
+    <p data-zh="每对球队只填一次剩余交手次数。每队剩余比赛至多 64 场。应用后重新计算并清空模拟历史。">Enter each pair’s remaining games once. Check the totals above against your schedule. Each team can have up to 64 left. Applying starts a new simulation.</p>
+    <div class="scroller" tabindex="0" role="region" aria-label="Pairs / 交手场次"><table id="pairs"></table></div>
+  </div>
+  <div id="raw" hidden>
+  <p data-zh="球队按数组从 0 编号，wins 为已胜场次，other 为剩余对外比赛。games 按编号递增写为 [甲, 乙, 场次]，甲编号小于乙。支持 2 至 16 队，队名使用英文字母开头，每队最多剩 64 场。">Teams use zero-based indices. Wins are current. Other counts games left outside this table. Sort games as [a, b, count] with a &lt; b. Use 2–16 teams, ASCII names starting with a letter and up to 64 games left per team.</p>
+  <textarea id="json" aria-label="League JSON / 联赛 JSON" spellcheck="false"></textarea>
+  </div>
+  <p id="problem" role="alert"></p>
+  <div class="tools"><button id="cancel" data-zh="取消">Cancel</button><button id="apply" class="primary" data-zh="采用此联赛">Use this league</button></div>
+</dialog>
+<script type="module" src="app.mjs"></script></body></html>
