@@ -1,0 +1,150 @@
+{
+  "cases": [
+    {
+      "case": "detroit-sweep",
+      "teams": 5,
+      "ties": "favor",
+      "wins": 27,
+      "best": 2,
+      "worst": 5
+    },
+    {
+      "case": "detroit-sweep",
+      "teams": 5,
+      "ties": "against",
+      "wins": 27,
+      "best": 2,
+      "worst": 5
+    },
+    {
+      "case": "dense-low",
+      "teams": 16,
+      "ties": "favor",
+      "wins": 25,
+      "best": 3,
+      "worst": 16
+    },
+    {
+      "case": "dense-low",
+      "teams": 16,
+      "ties": "against",
+      "wins": 25,
+      "best": 4,
+      "worst": 16
+    },
+    {
+      "case": "dense-high",
+      "teams": 16,
+      "ties": "favor",
+      "wins": 39,
+      "best": 1,
+      "worst": 13
+    },
+    {
+      "case": "dense-high",
+      "teams": 16,
+      "ties": "against",
+      "wins": 39,
+      "best": 1,
+      "worst": 13
+    },
+    {
+      "case": "shared-hub",
+      "teams": 16,
+      "ties": "favor",
+      "wins": 32,
+      "best": 2,
+      "worst": 13
+    },
+    {
+      "case": "shared-hub",
+      "teams": 16,
+      "ties": "against",
+      "wins": 32,
+      "best": 5,
+      "worst": 16
+    },
+    {
+      "case": "independent-pools",
+      "teams": 16,
+      "ties": "favor",
+      "wins": 33,
+      "best": 1,
+      "worst": 11
+    },
+    {
+      "case": "independent-pools",
+      "teams": 16,
+      "ties": "against",
+      "wins": 33,
+      "best": 6,
+      "worst": 16
+    },
+    {
+      "case": "high-totals",
+      "teams": 16,
+      "ties": "favor",
+      "wins": 32,
+      "best": 5,
+      "worst": 9
+    },
+    {
+      "case": "high-totals",
+      "teams": 16,
+      "ties": "against",
+      "wins": 32,
+      "best": 5,
+      "worst": 12
+    },
+    {
+      "case": "idle-target",
+      "teams": 13,
+      "ties": "favor",
+      "wins": 0,
+      "best": 1,
+      "worst": 11
+    },
+    {
+      "case": "idle-target",
+      "teams": 13,
+      "ties": "against",
+      "wins": 0,
+      "best": 3,
+      "worst": 13
+    },
+    {
+      "case": "no-new-wins",
+      "teams": 12,
+      "ties": "favor",
+      "wins": 0,
+      "best": 7,
+      "worst": 8
+    },
+    {
+      "case": "no-new-wins",
+      "teams": 12,
+      "ties": "against",
+      "wins": 0,
+      "best": 7,
+      "worst": 8
+    },
+    {
+      "case": "all-new-wins",
+      "teams": 12,
+      "ties": "favor",
+      "wins": 11,
+      "best": 6,
+      "worst": 7
+    },
+    {
+      "case": "all-new-wins",
+      "teams": 12,
+      "ties": "against",
+      "wins": 11,
+      "best": 6,
+      "worst": 7
+    }
+  ],
+  "certified_endpoints": 36,
+  "corruptions_rejected": 72
+}

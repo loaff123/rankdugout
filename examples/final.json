@@ -1,0 +1,23 @@
+{
+  "teams": [
+    {
+      "name": "East",
+      "wins": 8,
+      "other": 0
+    },
+    {
+      "name": "North",
+      "wins": 8,
+      "other": 0
+    },
+    {
+      "name": "West",
+      "wins": 6,
+      "other": 0
+    }
+  ],
+  "games": [],
+  "target": 0,
+  "places": 1,
+  "ties": "against"
+}

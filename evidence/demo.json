@@ -1,0 +1,20 @@
+{
+  "team": "Detroit",
+  "wins": 27,
+  "best": 2,
+  "worst": 5,
+  "possible": null,
+  "guaranteed": null,
+  "reasons": [
+    {
+      "teams": [
+        "New York",
+        "Baltimore",
+        "Boston",
+        "Toronto"
+      ],
+      "forced": 27,
+      "capacity": 26
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "corruptions_rejected": 21,
+  "edge": {
+    "already_guaranteed": 6,
+    "best_tightened": 7,
+    "conditional_rows": 144,
+    "leagues": 13,
+    "never_guaranteed": 9,
+    "never_possible": 7,
+    "nontrivial_intervals": 52,
+    "outcomes": 11874,
+    "rank_examples": 205,
+    "schedules_replayed": 288,
+    "tie_tables": 26,
+    "with_outside": 6,
+    "worst_tightened": 6
+  },
+  "seed": 941527,
+  "seeded": {
+    "already_guaranteed": 696,
+    "best_tightened": 250,
+    "conditional_rows": 6222,
+    "leagues": 720,
+    "never_guaranteed": 305,
+    "never_possible": 191,
+    "nontrivial_intervals": 2676,
+    "outcomes": 270722,
+    "rank_examples": 9689,
+    "schedules_replayed": 12444,
+    "tie_tables": 1440,
+    "with_outside": 553,
+    "worst_tightened": 203
+  }
+}
